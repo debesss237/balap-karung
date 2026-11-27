@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Balap Karung – Pemilih Nama Acak</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#f3ead8;--panel:#fbf6ea;--ink:#1f1a14;--mu:#6b5f4e;--ac:#b5451b;--acx:#fff;--line:#d8c9a8;--g1:#7aa84a;--g2:#6c9940;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130d;--panel:#211b12;--ink:#f1e8d6;--mu:#b3a58c;--ac:#e0683a;--acx:#17130d;--line:#3a3023;--g1:#4e6e2e;--g2:#456227;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17130d;--panel:#211b12;--ink:#f1e8d6;--mu:#b3a58c;--ac:#e0683a;--acx:#17130d;--line:#3a3023;--g1:#4e6e2e;--g2:#456227;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+a{color:inherit}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;padding-bottom:8px}
+.wm{font:800 1.15rem "Bricolage Grotesque",system-ui,sans-serif;text-decoration:none}
+header nav a{margin-left:14px;font-size:.9rem;color:var(--mu)}
+h1{font:800 clamp(2rem,7vw,3rem)/1.05 "Bricolage Grotesque",system-ui,sans-serif;margin:18px 0 8px;letter-spacing:-.02em}
+h2{font:700 1.25rem "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
+.intro{color:var(--mu);margin:0 0 18px;max-width:520px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px}
+textarea,select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+.row>div{flex:1;min-width:140px}
+button{border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--ac);color:var(--acx)}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.msg{color:#c0392b;font-size:.88rem;min-height:1.1em;margin-top:6px}
+#track{max-height:400px;overflow-y:auto;border-radius:8px;position:relative;border:1px solid var(--line);background:var(--g1)}
+.lane{position:relative;height:54px;border-bottom:3px solid rgba(255,255,255,.55)}
+.lane:nth-child(even){background:var(--g2)}
+.lane:last-of-type{border-bottom:0}
+.start{position:absolute;left:8px;top:0;bottom:0;width:3px;background:rgba(255,255,255,.7)}
+.finish{position:absolute;right:0;top:0;bottom:0;width:8px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/8px 8px;pointer-events:none}
+.racer{position:absolute;left:0;bottom:6px;display:flex;align-items:flex-end;gap:5px;white-space:nowrap}
+.fig{width:34px;height:46px;transform-origin:50% 100%;flex:none}
+.fig svg{width:100%;height:100%;display:block;overflow:visible}
+.sh{position:absolute;left:3px;bottom:-3px;width:28px;height:6px;border-radius:50%;background:rgba(0,0,0,.3)}
+.racer b{font-size:.76rem;font-weight:600;background:var(--panel);color:var(--ink);padding:0 7px;border-radius:99px;max-width:110px;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.win{font:800 1.4rem "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
+ol{margin:0;padding-left:1.3rem}
+ol li{padding:2px 0}
+.hide{display:none}
+#track[data-t="tanah"]{--g1:#b08a5b;--g2:#a37d4f}
+#track[data-t="pasir"]{--g1:#e3cd8e;--g2:#d8c07a}
+.nonames .racer b{display:none}
+#tm{font:800 1.3rem "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-bottom:8px}
+#tm small{font:500 .85rem system-ui,sans-serif;color:var(--mu)}
+.set{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.set summary{cursor:pointer;font-weight:700}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.ck{display:grid;gap:6px}
+.ck label{display:flex;gap:8px;align-items:center;font-weight:500;margin:0}
+section.t{padding:22px 0 4px}
+.steps li{margin-bottom:6px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding:16px 0;font-size:.85rem;color:var(--mu)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="p" viewBox="0 0 34 46"><path d="M8 45Q5 31 10 24L24 24Q29 31 26 45Z" fill="#c69a5a"/><path d="M13 28l-1 14M18 27v16M23 28l1 14" stroke="#a37838" stroke-width=".9" fill="none"/><path d="M9 24L24 24L25 28Q17 31 8 28Z" fill="#9a6f33"/><path d="M11 24L10.500 14Q17 11 23.500 14L23 24Z" fill="var(--c)"/><path d="M11.500 15L6 25M22.500 15L28 25" stroke="#f0bb8a" stroke-width="3.200" stroke-linecap="round"/><circle cx="6" cy="25" r="2" fill="#f0bb8a"/><circle cx="28" cy="25" r="2" fill="#f0bb8a"/><circle cx="17" cy="7.500" r="5.500" fill="#f0bb8a"/><path d="M11.500 7.500a5.500 5.500 0 0 1 11 0Q17 4.500 11.500 7.500Z" fill="#2b1d12"/><circle cx="15" cy="8.500" r=".9" fill="#2b1d12"/><circle cx="19.500" cy="8.500" r=".9" fill="#2b1d12"/><path d="M15 11Q17.200 12.800 19.500 11" stroke="#7a3d22" stroke-width=".9" fill="none" stroke-linecap="round"/></symbol></svg>
+
+<header><div class="wrap"><a class="wm" href="#">Balap Karung</a><nav><a href="#cara">Cara pakai</a><a href="#tentang">Tentang</a></nav></div></header>
+
+<main class="wrap">
+<h1>Siapa yang melompat paling dulu?</h1>
+<p class="intro">Tulis daftar nama, pilih durasi, lalu biarkan balap karung yang menentukan. Cocok untuk undian, giliran presentasi, atau pembagian tugas.</p>
+
+<div class="panel">
+<label for="names">Nama peserta (satu per baris, maksimal 100)</label>
+<textarea id="names" placeholder="Andi&#10;Budi&#10;Citra&#10;Dewi"></textarea>
+<div class="row">
+<div><label for="dur">Durasi</label><select id="dur"><option value="5">5 detik</option><option value="10" selected>10 detik</option><option value="20">20 detik</option><option value="30">30 detik</option><option value="60">60 detik</option></select></div>
+<button id="go">Mulai balapan</button><button id="reset" class="sec">Reset</button>
+</div>
+<details class="set"><summary>Pengaturan lain</summary>
+<div class="sg">
+<div><label for="ter">Lintasan</label><select id="ter"><option value="rumput">Rumput</option><option value="tanah">Tanah</option><option value="pasir">Pasir</option></select></div>
+<div><label for="spr">Selisih posisi</label><select id="spr"><option value="santai">Lebar</option><option value="normal" selected>Normal</option><option value="ketat">Ketat (saling salip)</option></select></div>
+<div><label for="top">Peringkat ditampilkan</label><select id="top"><option value="1">1 teratas</option><option value="3">3 teratas</option><option value="5">5 teratas</option><option value="all" selected>Semua</option></select></div>
+<div><label for="thm">Tema</label><select id="thm"><option value="auto">Ikuti perangkat</option><option value="light">Terang</option><option value="dark">Gelap</option></select></div>
+</div>
+<div class="ck">
+<label><input type="checkbox" id="shn" checked> Tampilkan nama di lintasan</label>
+<label><input type="checkbox" id="shuf" checked> Acak urutan lintasan</label>
+<label><input type="checkbox" id="auto"> Keluarkan pemenang dari daftar otomatis</label>
+<label><input type="checkbox" id="snd"> Bunyi saat selesai</label>
+</div></details>
+<div class="msg" id="msg"></div>
+</div>
+
+<div class="panel hide" id="arena"><div id="tm">0.0 dtk</div><div id="track"></div></div>
+
+<div class="panel hide" id="result">
+<p class="win" id="winner"></p><ol id="board"></ol>
+<div class="row"><button id="again">Balapan lagi</button><button id="rm" class="sec">Keluarkan pemenang dari daftar</button></div>
+</div>
+
+<section class="t" id="cara"><h2>Cara pakai</h2>
+<ol class="steps"><li>Ketik atau tempel nama peserta, satu nama per baris.</li><li>Pilih durasi. Makin lama, makin besar peluang posisi saling salip.</li><li>Tekan mulai dan tunggu sampai semua peserta melewati garis finis.</li><li>Pemenang muncul di atas, urutan lengkapnya di bawahnya.</li></ol></section>
+
+<section class="t" id="tentang"><h2>Tentang</h2>
+<p style="color:var(--mu);max-width:560px">Pemenang ditentukan lebih dulu oleh pengacak kriptografis browser (crypto.getRandomValues) dengan pengacakan Fisher-Yates, jadi setiap peserta punya peluang menang yang sama persis. Posisi lintasan dan gerakan animasi tidak memengaruhi hasil. Daftar nama hanya disimpan di browsermu dan tidak dikirim ke mana pun.</p></section>
+</main>
+
+<footer><div class="wrap">Dibuat oleh Brata, 2026.</div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY="balapkarung:names",COL=["#c0392b","#2c6fbb","#2a8a4f","#7d46b3","#d98a0b","#c2377e","#16899a","#5b6b1a"];
+var racers=[],raf=0,t0=0,running=false,order=[];
+try{var s=localStorage.getItem(KEY);if(s)$("names").value=s}catch(e){}
+$("names").addEventListener("input",function(){try{localStorage.setItem(KEY,$("names").value)}catch(e){}});
+function getNames(){return $("names").value.split("\n").map(function(x){return x.trim()}).filter(Boolean).slice(0,100)}
+function msg(t){$("msg").textContent=t||""}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function start(){
+if(running)return;
+var names=getNames();
+if(names.length<2){msg("Masukkan minimal 2 nama.");return}
+msg("");
+if($("shuf").checked)shuffle(names);
+var dur=parseInt($("dur").value,10)*1000,track=$("track");
+track.dataset.t=$("ter").value;track.className=$("shn").checked?"":"nonames";
+var tm=[];for(var q=0;q<names.length;q++)tm.push(dur*(SP()+rnd()*(1-SP())));shuffle(tm);
+track.innerHTML="";racers=[];order=[];
+names.forEach(function(n,i){
+var lane=document.createElement("div");lane.className="lane";
+lane.innerHTML='<div class="racer"><div class="sh"></div><div class="fig"><svg style="--c:'+COL[i%COL.length]+'"><use href="#p"/></svg></div><b>'+esc(n)+'</b></div>';
+track.appendChild(lane);
+var r=lane.firstChild;
+racers.push({n:n,el:r,sh:r.firstChild,fig:r.children[1],T:tm[i],f:0.6+Math.random()*1.4,ph:Math.random()*6.28,per:360+Math.random()*160,off:Math.random(),done:false});
+});
+var a=document.createElement("div");a.className="start";var b=document.createElement("div");b.className="finish";
+track.appendChild(a);track.appendChild(b);
+$("arena").classList.remove("hide");$("result").classList.add("hide");
+$("go").disabled=true;running=true;t0=0;
+raf=requestAnimationFrame(tick);
+$("arena").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function pose(d,t,moving){
+var ph=moving?((t/d.per)+d.off)%1:0;
+var y=Math.sin(Math.PI*ph)*10,g=1-y/10;
+var sy=1-0.16*g*g+0.05*(1-g),sx=1+0.12*g*g;
+var rot=moving?(ph-0.5)*-14:0;
+d.fig.style.transform="translateY(-"+y.toFixed(1)+"px) rotate("+rot.toFixed(1)+"deg) scale("+sx.toFixed(3)+","+sy.toFixed(3)+")";
+d.sh.style.transform="scale("+(0.55+0.45*g).toFixed(2)+",1)";
+d.sh.style.opacity=(0.35+0.65*g).toFixed(2);
+return ph;
+}
+function tick(now){
+if(!t0)t0=now;
+var t=now-t0,left=0;
+$("tm").innerHTML=(t/1000).toFixed(1)+" dtk <small>dari maksimal "+$("dur").value+" dtk</small>";
+racers.forEach(function(d){
+if(d.done)return;
+var p=t/d.T;
+if(p>=1){d.done=true;d.fin=t;order.push(d);setX(d,1);pose(d,t,false);return}
+left++;
+var ph=pose(d,t,true);
+var w=0.03*Math.sin(t/300*d.f+d.ph)*(1-p)+0.008*Math.sin(Math.PI*2*ph)*(1-p);
+setX(d,Math.max(0,Math.min(0.995,p+w)));
+});
+if(left>0)raf=requestAnimationFrame(tick);else finish();
+}
+function setX(d,p){d.el.style.left=(p*100)+"%";d.el.style.transform="translateX(-"+(p*100)+"%)"}
+function finish(){
+running=false;$("go").disabled=false;
+$("winner").textContent="Pemenang: "+order[0].n;
+$("board").innerHTML=order.slice(0,TOP()).map(function(d){return"<li>"+esc(d.n)+" · "+(d.fin/1000).toFixed(1)+" dtk</li>"}).join("");
+if($("auto").checked){var L=getNames(),k=L.indexOf(order[0].n);if(k>-1)L.splice(k,1);$("names").value=L.join("\n");try{localStorage.setItem(KEY,$("names").value)}catch(e){}}
+if($("snd").checked)beep();
+$("result").classList.remove("hide");
+$("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function reset(){
+cancelAnimationFrame(raf);running=false;$("go").disabled=false;
+$("arena").classList.add("hide");$("result").classList.add("hide");msg("");
+}
+function removeWinner(){
+if(!order.length)return;
+var w=order[0].n,list=getNames(),i=list.indexOf(w);
+if(i>-1)list.splice(i,1);
+$("names").value=list.join("\n");
+try{localStorage.setItem(KEY,$("names").value)}catch(e){}
+reset();
+}
+$("go").addEventListener("click",start);
+$("again").addEventListener("click",start);
+$("reset").addEventListener("click",reset);
+$("rm").addEventListener("click",removeWinner);
+var IDS=["ter","spr","top","thm"],CK=["shn","shuf","auto","snd"],SK="balapkarung:set";
+function SP(){return {santai:.6,normal:.78,ketat:.92}[$("spr").value]||.78}
+function rnd(){var a=new Uint32Array(1);try{crypto.getRandomValues(a);return a[0]/4294967296}catch(e){return Math.random()}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function TOP(){var v=$("top").value;return v==="all"?1e9:+v}
+function applyTheme(){var v=$("thm").value;if(v==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",v)}
+function saveSet(){var o={};IDS.forEach(function(i){o[i]=$(i).value});CK.forEach(function(i){o[i]=$(i).checked});try{localStorage.setItem(SK,JSON.stringify(o))}catch(e){}}
+function beep(){try{var c=new (window.AudioContext||window.webkitAudioContext)();[523,659,784].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain(),s=c.currentTime+i*.15;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.15,s);g.gain.exponentialRampToValueAtTime(.001,s+.14);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+.15)})}catch(e){}}
+try{var o=JSON.parse(localStorage.getItem(SK)||"{}");IDS.forEach(function(i){if(o[i])$(i).value=o[i]});CK.forEach(function(i){if(typeof o[i]==="boolean")$(i).checked=o[i]})}catch(e){}
+applyTheme();
+IDS.concat(CK).forEach(function(i){$(i).addEventListener("change",function(){saveSet();applyTheme();$("track").dataset.t=$("ter").value})});
+})();
+</script>
+</body>
+</html>
